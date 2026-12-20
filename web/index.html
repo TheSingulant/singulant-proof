@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Singulant Proof | Adversarial On-Chain Verification</title>
+    <meta
+      name="description"
+      content="Don't ask AI to confirm your thesis. Make it try to break it. Singulant builds the case for and against an on-chain claim, then issues a deterministic Evidence Receipt from live Nansen data."
+    />
+    <link rel="canonical" href="https://www.thesingulant.ai/proof/" />
+    <meta property="og:title" content="Singulant Proof | Adversarial On-Chain Verification" />
+    <meta
+      property="og:description"
+      content="Don't ask AI to confirm your thesis. Make it try to break it. Singulant builds the case for and against an on-chain claim, then issues a deterministic Evidence Receipt from live Nansen data."
+    />
+    <meta property="og:url" content="https://www.thesingulant.ai/proof/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.thesingulant.ai/wp-content/uploads/2026/11/og-singulant-1200x630-1.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.thesingulant.ai/wp-content/uploads/2026/11/og-singulant-1200x630-1.png" />
+    <meta name="twitter:title" content="Singulant Proof | Adversarial On-Chain Verification" />
+    <meta
+      name="twitter:description"
+      content="Don't ask AI to confirm your thesis. Make it try to break it. Singulant builds the case for and against an on-chain claim, then issues a deterministic Evidence Receipt from live Nansen data."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=726c53422216" />
+  </head>
+  <body>
+    <div class="sgtb" data-singulant-top-bar>
+      <div class="sgtb-in">
+        <a class="sgtb-brand" href="https://www.thesingulant.ai/" translate="no">The <span class="sgtb-s">S</span>ingulant</a>
+        <nav class="sgtb-links" aria-label="The Singulant sites">
+          <a href="https://www.thesingulant.ai/">thesingulant.ai</a>
+          <a href="https://www.thesingulant.ai/talk/">Talk</a>
+          <a href="https://www.thesingulant.ai/proof/" aria-current="page">Proof</a>
+          <a href="https://names.thesingulant.ai/">Name Desk</a>
+          <a href="https://singulant.tech/rulebook/">Rulebook</a>
+          <a href="https://www.thesingulant.ai/cycle-index/">Cycle Index</a>
+        </nav>
+      </div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="mark">SP</span>
+          <div>
+            <p class="product">SINGULANT PROOF</p>
+            <p class="lead">Adversarial on-chain verification</p>
+          </div>
+        </div>
+        <p class="attribution">Powered by Nansen</p>
+      </div>
+      <p class="tagline">Don't ask AI to confirm your thesis. Make it try to break it.</p>
+      <p class="secondary">Adversarial on-chain verification powered by Nansen.</p>
+      <p class="architecture" aria-label="Adversarial architecture">
+        <span>CLAIM</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="parallel">
+          <span>SUPPORT CASE</span>
+          <span class="plus" aria-hidden="true">+</span>
+          <span>CHALLENGE CASE</span>
+          <span class="plus" aria-hidden="true">+</span>
+          <span>DATA QUALITY</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span>DETERMINISTIC ADJUDICATOR</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span>EVIDENCE RECEIPT</span>
+      </p>
+    </header>
+
+    <main>
+      <section class="docket-entry">
+        <div class="presets" id="presets">
+          <span class="presets-label">Try one of these</span>
+          <button type="button" data-chain="ethereum" data-token="0x1f9840a85d5af5bf1d1762f925bdaddc4201f984">UNI</button>
+          <button type="button" data-chain="ethereum" data-token="0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9">AAVE</button>
+          <button type="button" data-chain="ethereum" data-token="0x514910771af9ca656af840dff83e8264ecf986ca">LINK</button>
+          <button type="button" data-chain="base" data-token="0x940181a94a35a4569e4529a3cdfb74e38fd98631">AERO</button>
+          <button type="button" data-chain="bnb" data-token="0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c">BNB (wrapped)</button>
+          <button type="button" data-chain="solana" data-token="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+        </div>
+        <form id="verify-form">
+          <label>
+            Chain
+            <input id="chain" name="chain" value="base" autocomplete="off" required />
+          </label>
+          <label class="grow">
+            Token address
+            <input
+              id="token"
+              name="token"
+              value="0x940181a94A35A4569E4529A3CDfB74e38FD98631"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <label>
+            TGM window
+            <select id="timeframe" name="timeframe">
+              <option value="1d" selected>1d</option>
+              <option value="7d">7d</option>
+            </select>
+          </label>
+          <button type="submit" id="cta">Attempt Falsification</button>
+        </form>
+        <p class="claim-lock">V1 claim only: Smart Money is accumulating this token.</p>
+        <p class="claim-lock">CONTRADICTED means Challenge won. SUPPORTED_BUT_CONTESTED means both sides landed. NO_CLEAR_SIGNAL means the data passed the quality check and neither side had a case. INSUFFICIENT_DATA means the data was too thin to judge. We do not rubber-stamp.</p>
+      </section>
+
+      <ol class="stages" id="stages" aria-label="Hearing progress"></ol>
+
+      <section class="claim-panel" id="claim-panel">
+        <p class="kicker">Claim under cross-examination</p>
+        <h1>Smart Money is accumulating this token.</h1>
+        <p class="meta" id="claim-meta">Awaiting docket.</p>
+      </section>
+
+      <section class="benches">
+        <article class="bench support" id="support-bench">
+          <header>
+            <h2>Support case</h2>
+            <p class="score" id="support-score">-</p>
+          </header>
+          <ol id="support-case"></ol>
+        </article>
+        <article class="bench challenge" id="challenge-bench">
+          <header>
+            <h2>Challenge case</h2>
+            <p class="score" id="challenge-score">-</p>
+          </header>
+          <ol id="challenge-case"></ol>
+        </article>
+      </section>
+
+      <section class="adjudication" id="adjudication">
+        <p class="kicker">Deterministic adjudicator</p>
+        <p class="verdict" id="verdict">-</p>
+        <p class="adjudicator-note">The LLM cannot choose or override the verdict.</p>
+        <dl class="meters">
+          <div class="meter meter-support"><dt>Support</dt><dd id="m-support">-</dd></div>
+          <div class="meter meter-challenge"><dt>Challenge</dt><dd id="m-challenge">-</dd></div>
+          <div class="meter meter-quality"><dt>Data quality</dt><dd id="m-quality">-</dd></div>
+        </dl>
+        <p class="error" id="error" hidden></p>
+      </section>
+
+      <section class="receipt" id="receipt">
+        <h2>Evidence receipt</h2>
+        <p class="hint">Auditable record of the evidence and adjudication.</p>
+        <div id="receipt-fields" class="receipt-fields"></div>
+        <div id="warnings" class="warnings"></div>
+        <p class="receipt-attribution">Powered by Nansen</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for Nansen Meridian 2026 · Live on-chain evidence · No trade execution</p>
+    </footer>
+    <script src="./config.js?v=726c53422216"></script>
+    <script src="./app.js?v=726c53422216"></script>
+  </body>
+</html>
