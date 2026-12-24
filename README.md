@@ -14,7 +14,7 @@ Live product: [https://www.thesingulant.ai/proof/](https://www.thesingulant.ai/p
 - It does not authorize transactions, establish identity, establish reputation, guarantee truth, or provide investment advice.
 - No formal security audit. See [SECURITY.md](SECURITY.md). License: MIT, see [LICENSE](LICENSE).
 
-Singulant Proof is an **adversarial verification system**. It is not a thesis checker. Meridian already has Thesis Desk — this is opposing counsel.
+Singulant Proof is an **adversarial verification system**. It is not a thesis checker. Meridian already has Thesis Desk - this is opposing counsel.
 
 ```
 CLAIM
@@ -71,7 +71,7 @@ set -a && source .env && set +a
 uvicorn singulant_proof.api.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-- UI: [http://127.0.0.1:8000](http://127.0.0.1:8000) — click **ATTEMPT FALSIFICATION**
+- UI: [http://127.0.0.1:8000](http://127.0.0.1:8000) - click **ATTEMPT FALSIFICATION**
 - Health: `GET /healthz`
 - Verify: `POST /v1/proof/verify`
 
@@ -88,7 +88,7 @@ curl -s http://127.0.0.1:8000/v1/proof/verify \
 
 uvicorn serves the courtroom UI at the same origin: [http://127.0.0.1:8000](http://127.0.0.1:8000). That is the supported judge path. Production CORS is owned by nginx; the app does not emit CORS headers.
 
-Without a key, live verify returns **503**. Optional env-only demo (API, not the UI): set `SINGULANT_PROOF_ALLOW_DEMO=1` and POST `{"demo": true}` — labeled synthetic evidence, not a Nansen observation.
+Without a key, live verify returns **503**. Optional env-only demo (API, not the UI): set `SINGULANT_PROOF_ALLOW_DEMO=1` and POST `{"demo": true}` - labeled synthetic evidence, not a Nansen observation.
 
 ## Tests
 
@@ -102,7 +102,7 @@ Live Nansen round-trip (skips unless the key is set):
 NANSEN_API_KEY=... pytest tests/test_integration_live.py -q
 ```
 
-A 7-surface Nansen stress corpus (1008 unique API calls) is evaluation evidence, not this product. See [Meridian evaluation](#meridian-evaluation). `scripts/nansen_eval.py` is a stub — do not run it here.
+A 7-surface Nansen stress corpus (1008 unique API calls) is evaluation evidence, not this product. See [Meridian evaluation](#meridian-evaluation). `scripts/nansen_eval.py` is a stub - do not run it here.
 
 ## What this is / is not
 
@@ -159,13 +159,13 @@ Nansen is the only provider. Credit and rate-limit headers are stored as redacte
 
 Auth: header `apikey`. Base: `https://api.nansen.ai`. Client retries **429 / timeout / 5xx** only, with bounded exponential backoff.
 
-Token screener (`/api/token-screener`) is a 404 — not used. V1 takes market-cap context from the netflow row.
+Token screener (`/api/token-screener`) is a 404 - not used. V1 takes market-cap context from the netflow row.
 
 ## Meridian evaluation
 
-Appendix — corpus coverage, not the product. Live demo: [https://www.thesingulant.ai/proof/](https://www.thesingulant.ai/proof/). Do not run the corpus from this repo (`scripts/nansen_eval.py` is a stub).
+Appendix - corpus coverage, not the product. Live demo: [https://www.thesingulant.ai/proof/](https://www.thesingulant.ai/proof/). Do not run the corpus from this repo (`scripts/nansen_eval.py` is a stub).
 
-External **7-surface** Nansen stress corpus: **1008 unique API calls** (not 1008 complete Proofs) — **907** success / **101** failed (mostly flows `422` unsupported label×token; 2× `500`).
+External **7-surface** Nansen stress corpus: **1008 unique API calls** (not 1008 complete Proofs) - **907** success / **101** failed (mostly flows `422` unsupported label×token; 2× `500`).
 
 Production adjudicator still uses **only** `POST /api/v1/smart-money/netflow` and `POST /api/v1/tgm/flow-intelligence`. Other surfaces in that corpus are evaluation-only.
 
