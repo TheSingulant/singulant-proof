@@ -1,0 +1,64 @@
+SINGULANT PROOF WEB DEPLOY RECORD (TEMPLATE)
+
+Status: TEMPLATE.  Fill one record per deploy.  Nothing in this template deploys anything.
+Publisher: The Singulant
+
+1. Deployed commit (full 40-hex SHA of the singulant-proof commit the files came from):
+   Commit: ________________________________________
+   Branch or tag: ____________________
+   Source repository: https://github.com/TheSingulant/singulant-proof
+
+2. Date and time of deploy (ISO 8601 with UTC offset, plus Pacific time label):
+   Date and time: ____________________
+
+3. Who approved (owner approval is required before any deploy):
+   Approver: ____________________
+   Approval reference (message or note and its date): ____________________
+
+4. Target:
+   Live page: https://www.thesingulant.ai/proof/
+   Target directory on the web host: ____________________ (path only, never credentials)
+
+5. Files changed (one row per file; full 64-hex sha256 of the file as deployed):
+   File                     | sha256 before deploy (64-hex)                                    | sha256 after deploy (64-hex)
+   -------------------------+------------------------------------------------------------------+--------------------------------------------------------------
+   web/index.html           |                                                                  |
+   web/app.js               |                                                                  |
+   web/styles.css           |                                                                  |
+   web/config.js            |                                                                  |
+   web/.htaccess            |                                                                  |
+   Other: _______________   |                                                                  |
+
+6. Pre-deploy checks:
+   [ ] Working tree clean and commit matches the approved commit
+   [ ] web/config.js secret scan clean (no key, token, password, private address or private repo link)
+   [ ] Backup of the current live files taken (see rollback)
+   [ ] Owner approval recorded in section 3
+
+7. Post-deploy checks (public HTTP GET only):
+   [ ] https://www.thesingulant.ai/proof/ returns HTTP 200
+   [ ] https://www.thesingulant.ai/proof/config.js returns HTTP 200 and its sha256 equals the recorded web/config.js sha256
+   [ ] Page loads and a synthetic claim returns a receipt
+
+8. Rollback:
+   Backup location of the previous live files: ____________________
+   Previous deployed commit (full 40-hex), if known: ________________________________________
+   Previous files and sha256 (64-hex):
+     File                   | sha256 (64-hex)
+     -----------------------+------------------------------------------------------------------
+     index.html             |
+     app.js                 |
+     styles.css             |
+     config.js              |
+   Rollback steps:
+     a. Stop and tell the owner; get approval to roll back.
+     b. Restore the backed-up files listed above to the target directory.
+     c. Confirm by public HTTP GET that each restored file's sha256 matches the "before" column in section 5.
+     d. Record the rollback date and time, approver and result below.
+   Rollback performed: yes / no
+   Rollback date and time: ____________________
+   Rollback approver: ____________________
+   Rollback result: ____________________
+
+9. Notes:
+   ____________________________________________________________________________________
