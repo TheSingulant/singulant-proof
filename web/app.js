@@ -327,6 +327,48 @@ function setReceipt(receipt) {
   root.append(head, ledger, columns);
 }
 
+function looksLikeContractAddress(value) {
+  const text = String(value || "").trim();
+  if (/^0x[0-9a-fA-F]{40}$/.test(text)) return true;
+  return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(text);
+}
+
+function presetTickerIndex() {
+  const index = {};
+  const buttons = document.querySelectorAll("#presets button");
+  for (const button of buttons) {
+    const chain = button.dataset.chain;
+    const token = button.dataset.token;
+    if (!chain || !token) continue;
+    const label = String(button.textContent || "").trim().toUpperCase();
+    if (!label) continue;
+    index[label] = { chain, token };
+    const first = label.split(/[\s(]/)[0];
+    if (first) index[first] = { chain, token };
+  }
+  if (index.BNB) index.WBNB = index.BNB;
+  return index;
+}
+
+function resolveAssetInput(raw, chainValue) {
+  const value = String(raw || "").trim();
+  if (!value) {
+    return { ok: false, error: "Enter a token symbol or contract address to open the hearing." };
+  }
+  const presets = presetTickerIndex();
+  const ticker = value.toUpperCase();
+  if (presets[ticker]) {
+    return { ok: true, chain: presets[ticker].chain, token: presets[ticker].token };
+  }
+  if (looksLikeContractAddress(value) || value.startsWith("0x") || value.startsWith("0X")) {
+    return { ok: true, chain: String(chainValue || "").trim(), token: value };
+  }
+  return {
+    ok: false,
+    error: "Enter a contract address, or a preset ticker such as UNI, AAVE, or GREEN.",
+  };
+}
+
 function apiBase() {
   // Judge-facing UI: same-origin by default. Dev override via window.SINGULANT_PROOF_API_BASE only.
   const configured = (window.SINGULANT_PROOF_API_BASE || "").trim().replace(/\/$/, "");
@@ -366,9 +408,24 @@ form.addEventListener("submit", async (event) => {
   renderStages("CLAIM", [], false);
   document.getElementById("verdict").textContent = "Examining...";
 
+  const resolved = resolveAssetInput(
+    document.getElementById("token").value,
+    document.getElementById("chain").value,
+  );
+  if (!resolved.ok) {
+    renderStages("CLAIM", [], true);
+    showError(resolved.error);
+    document.getElementById("verdict").textContent = "DOCKET REJECTED";
+    document.getElementById("claim-meta").textContent = "Not examined: enter a token symbol or contract address.";
+    cta.disabled = false;
+    return;
+  }
+  document.getElementById("chain").value = resolved.chain;
+  document.getElementById("token").value = resolved.token;
+
   const payload = {
-    chain: document.getElementById("chain").value.trim(),
-    token_address: document.getElementById("token").value.trim(),
+    chain: resolved.chain,
+    token_address: resolved.token,
     claim: "SMART_MONEY_IS_ACCUMULATING_THIS_TOKEN",
     timeframe: document.getElementById("timeframe").value,
     demo: false,

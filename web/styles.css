@@ -164,6 +164,62 @@ footer {
   background: rgba(239, 230, 214, 0.04);
 }
 
+.start-here {
+  margin: 0 0 0.9rem;
+}
+
+.start-kicker {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.start-hint {
+  margin: 0.35rem 0 0;
+  max-width: 46rem;
+  color: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+#token {
+  border-color: var(--gold);
+}
+
+#token::placeholder {
+  color: #b7aa90;
+}
+
+.anomaly-note {
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.15rem 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 3px solid var(--gold);
+}
+
+.anomaly-note .kicker {
+  color: var(--muted);
+}
+
+.anomaly-note h2 {
+  margin: 0.2rem 0 0.35rem;
+  font-family: "Fraunces", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.anomaly-note p {
+  margin: 0.5rem 0 0;
+  color: var(--body-ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 form {
   display: grid;
   grid-template-columns: 140px 1fr 110px auto;
@@ -827,7 +883,7 @@ footer {
   }
 }
 
-.presets { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.85rem 0 0; }
 .presets-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
 .presets button { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.7rem; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; cursor: pointer; }
 .presets button:hover, .presets button:focus-visible { background: rgba(127, 127, 127, 0.18); }
