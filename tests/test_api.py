@@ -121,6 +121,8 @@ def test_web_index_served() -> None:
     assert b"DETERMINISTIC ADJUDICATOR" in page
     assert b"EVIDENCE RECEIPT" in page
     assert b"Attempt Falsification" in page
+    assert b"Enter a token symbol or contract address in the asset field" in page
+    assert b"Circular swaps can inflate Smart Money USD inflows" in page
     assert b"Powered by Nansen" in page
     assert b"The LLM cannot choose or override the verdict." in page
     assert PRODUCT_TITLE.encode() in page

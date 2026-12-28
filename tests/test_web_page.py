@@ -172,6 +172,107 @@ def test_singulant_top_bar_links_the_project_family():
         assert "body a" not in probe and "body nav" not in probe
 
 
+def test_start_here_guidance_and_anomaly_note_are_on_the_page():
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    styles = (WEB / "styles.css").read_text(encoding="utf-8")
+    script = (WEB / "app.js").read_text(encoding="utf-8")
+    for text in (page, styles, script):
+        assert chr(0x2014) not in text and chr(0x2013) not in text
+        assert "&mdash;" not in text and "&ndash;" not in text
+    assert "Start here" in page
+    assert "Enter a token symbol or contract address in the asset field" in page
+    assert 'placeholder="Token symbol or contract address"' in page
+    assert 'id="asset-hint"' in page
+    assert 'aria-describedby="asset-hint"' in page
+    assert "            Asset\n" in page
+    assert 'id="token"' in page
+    assert "Or pick a preset ticker" in page
+    assert page.index('class="start-here"') < page.index('id="verify-form"')
+    assert page.index('id="verify-form"') < page.index('id="presets"')
+    assert "Observed data anomaly" in page
+    assert "Circular swaps can inflate Smart Money USD inflows" in page
+    for token in ("GREEN", "GULD", "GIVE", "CDXR", "RALLY", "GROW", "ELEVATE", "ELMT", "WIN"):
+        assert token in page
+    assert "December 2026" in page
+    assert "Uniswap V4" in page
+    assert "$0.000048" in page
+    assert "under $10k in WETH liquidity" in page
+    assert "about 50,000 GREEN" in page
+    assert "$0.023" in page
+    assert "$1,000 to $1,500" in page
+    assert "nearly 500 times the WETH price" in page
+    assert "$1 to $5" in page
+    assert "Raw Smart Money netflow numbers can mislead" in page
+    assert "resolveAssetInput" in script
+    assert "Enter a token symbol or contract address to open the hearing." in script
+
+
+def test_preset_tickers_resolve_to_contract_addresses(tmp_path):
+    harness = tmp_path / "resolve.js"
+    harness.write_text(
+        r"""
+const fs = require("fs");
+const vm = require("vm");
+function el(tag) {
+  return {
+    tag, children: [], className: "", hidden: false, dataset: {}, value: "", _text: "",
+    get textContent() { return this._text; },
+    set textContent(v) { this._text = String(v); },
+    append() {}, after() {}, replaceChildren() {}, addEventListener() {}, setAttribute() {}, focus() {},
+    classList: { add() {}, remove() {}, toggle() {} },
+  };
+}
+function presetButton(label, chain, token) {
+  const node = el("button");
+  node.textContent = label;
+  node.dataset = { chain, token };
+  return node;
+}
+const presets = [
+  presetButton("UNI", "ethereum", "0xuni"),
+  presetButton("GREEN", "ethereum", "0xgreen"),
+  presetButton("BNB (wrapped)", "bnb", "0xbnb"),
+];
+const byId = {};
+const document = {
+  getElementById(id) { return byId[id] || (byId[id] = el("#" + id)); },
+  createElement(tag) { return el(tag); },
+  querySelectorAll(sel) { return sel === "#presets button" ? presets : []; },
+  querySelector() { return el("q"); },
+};
+const context = { document, window: {}, console, fetch: () => { throw new Error("no network in tests"); }, URL, location: { hostname: "localhost" } };
+context.window = context; context.globalThis = context;
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(process.argv[2], "utf8"), context, { filename: "app.js" });
+const out = {
+  uni: vm.runInContext('resolveAssetInput("uni", "base")', context),
+  green: vm.runInContext('resolveAssetInput("GREEN", "base")', context),
+  bnb: vm.runInContext('resolveAssetInput("BNB", "ethereum")', context),
+  addr: vm.runInContext('resolveAssetInput("0x940181a94A35A4569E4529A3CDfB74e38FD98631", "base")', context),
+  empty: vm.runInContext('resolveAssetInput("  ", "base")', context),
+  unknown: vm.runInContext('resolveAssetInput("NOTATOKEN", "base")', context),
+};
+process.stdout.write(JSON.stringify(out));
+"""
+    )
+    done = subprocess.run(
+        [NODE, str(harness), str(WEB / "app.js")],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert done.returncode == 0, done.stderr
+    out = json.loads(done.stdout)
+    assert out["uni"] == {"ok": True, "chain": "ethereum", "token": "0xuni"}
+    assert out["green"] == {"ok": True, "chain": "ethereum", "token": "0xgreen"}
+    assert out["bnb"] == {"ok": True, "chain": "bnb", "token": "0xbnb"}
+    assert out["addr"]["ok"] is True and out["addr"]["chain"] == "base"
+    assert out["empty"]["ok"] is False
+    assert "token symbol or contract address" in out["empty"]["error"]
+    assert out["unknown"]["ok"] is False
+    assert "preset ticker" in out["unknown"]["error"]
+
+
 def test_cache_stamp_matches_the_files(tmp_path):
     import hashlib
     import re
